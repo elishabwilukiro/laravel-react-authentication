@@ -23,23 +23,21 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'role_id',
+        'department_id',
+        'job_title',
+        'member_since',
+        'status',
+        'last_login',
+        'address'
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -47,4 +45,6 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    
 }

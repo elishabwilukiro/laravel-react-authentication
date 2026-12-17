@@ -1,47 +1,84 @@
 //import React from 'react'
 
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import api from "../api/api";
+import { showError, showSuccess } from "../utils/notify";
+import { SyncLoader } from "react-spinners";
 
 function Register() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmpassword, setConfirmpassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [terms, setTerms] = useState(false);
   const [loading, setLoading] = useState(false);
+  // const [error, setError] = useState(''); 
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    try {
-      const response = await api.post(`/register`,{
-        name, email, password
-      })
-    } catch (error) {
-      
-    }finally{
-      setLoading(false);
-    }
+      // if (loading) return;
+      // setError('');
+
+      if(password !== confirmPassword){
+        showError('Passwords do not match');
+        return;
+      }
+
+      if(!terms){
+        showError('You must agree to the Terms & Conditions');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const response = await api.post(`/register`,{
+          name, 
+          email, 
+          password,
+          password_confirmation: confirmPassword,
+        });
+
+        if(response.data.status == 201){
+          showSuccess(response?.data?.message || 'Registration Successful. Please Login.')
+          setTimeout(() => {
+            navigate('/');
+          }, 3000);
+
+        }else{
+          showError('Something Went Wrong. Please Try Again');
+        }
+
+      } catch (error) {
+        const message = 
+          error?.response?.data?.message || 
+          error.message || 
+          'Registration Failed. Please Try Again.';
+        showError(message)
+
+      }finally{
+        setLoading(false);
+      }
   };
 
 
   return (
     <>
     
-    <div className="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div className="bg-gray-300 flex items-center justify-center min-h-screen p-4">
       <div className="bg-white rounded-lg p-8 max-w-md w-full shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-100/50 text-center">
         <h1 className="text-[#5841d8] text-3xl font-bold tracking-tight mb-2">Create Account</h1>
-        <p className="text-gray-500 text-sm mb-8">Join Us Today</p>
+        <p className="text-gray-500 text-md mb-8">Join Us Today</p>
 
         <form onSubmit={handleSubmit} className="text-left space-y-5">
 
           {/* Full Name */}
           <div>
-            <label for="name" className="block text-gray-700 font-medium text-sm mb-1.5">
+            <label htmlFor="name" className="block text-gray-700 font-medium text-md mb-1.5">
               Name <span className="text-red-500 ml-0.5">*</span>
             </label>
             <input 
@@ -49,7 +86,6 @@ function Register() {
               id="name" 
               placeholder="John Doe" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              required
               value={name}
               onChange={(e)=>setName(e.target.value)}
             />
@@ -57,7 +93,7 @@ function Register() {
         
           {/* Email */}
           <div>
-            <label for="email" className="block text-gray-700 font-medium text-sm mb-1.5">
+            <label htmlFor="email" className="block text-gray-700 font-medium text-md mb-1.5">
               Email <span className="text-red-500 ml-0.5">*</span>
             </label>
             <input 
@@ -65,14 +101,13 @@ function Register() {
               id="email" 
               placeholder="you@example.com" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              required
               value={email}
               onChange={(e)=>setEmail(e.target.value)}
             />
           </div>
           {/* Password */}
           <div>
-            <label for="password" className="block text-gray-700 font-medium text-sm mb-1.5">
+            <label htmlFor="password" className="block text-gray-700 font-medium text-md mb-1.5">
               Password <span className="text-red-500 ml-0.5">*</span>
             </label>
             <input 
@@ -80,7 +115,6 @@ function Register() {
               id="password" 
               placeholder="********" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              required
               value={password}
               onChange={(e)=>setPassword(e.target.value)}
             />
@@ -88,14 +122,16 @@ function Register() {
 
           {/* Confirm Password */}
           <div>
-            <label for="confirmpassword" className="block text-gray-700 font-medium text-sm mb-1.5">Confirm Password</label>
+            <label htmlFor="confirmpassword" className="block text-gray-700 font-medium text-md mb-1.5">
+              Confirm Password
+            </label>
             <input 
               type="password" 
               id="password" 
               placeholder="********" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              value={confirmpassword}
-              onChange={(e)=>setConfirmpassword(e.target.value)}
+              value={confirmPassword}
+              onChange={(e)=>setConfirmPassword(e.target.value)}
             />
           </div>
 
@@ -104,7 +140,6 @@ function Register() {
               <input 
                 type="checkbox" 
                 className="w-4 h-4 rounded border-gray-300 text-[#5841d8] focus:ring-[#5841d8]"
-                required
                 checked={terms}
                 onChange={(e)=>setTerms(e.target.checked)}
               />
@@ -112,12 +147,15 @@ function Register() {
             </label>
           </div>
           
-          <button 
-            type="submit" 
-            className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2"
-          >
-            Create Account
-          </button>
+          { !loading ?          
+            <button type="submit" className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2">
+              Create Account
+            </button>
+            :
+            <button type="button" className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2">
+              <SyncLoader color='white' loading={true} size={14} />
+            </button>
+          }
           
         </form>
 

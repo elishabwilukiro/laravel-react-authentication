@@ -6,7 +6,7 @@ function Login() {
   return (
     <>
 
-    <div className="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div className="bg-gray-300 flex items-center justify-center min-h-screen p-4">
       <div className="bg-white rounded-lg p-8 max-w-md w-full shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-100/50 text-center">
         <h1 className="text-[#5841d8] text-3xl font-bold tracking-tight mb-2">Welcome Back</h1>
         <p className="text-gray-500 text-sm mb-8">Sign in to your account</p>
@@ -15,7 +15,7 @@ function Login() {
         
           {/* Email */}
           <div>
-            <label for="email" className="block text-gray-700 font-medium text-sm mb-1.5">
+            <label htmlFor="email" className="block text-gray-700 font-medium text-md mb-1.5">
               Email <span className="text-red-500 ml-0.5">*</span>
             </label>
             
@@ -29,7 +29,7 @@ function Login() {
           </div>
           {/* Password */}
           <div>
-            <label for="password" className="block text-gray-700 font-medium text-sm mb-1.5">
+            <label htmlFor="password" className="block text-gray-700 font-medium text-md mb-1.5">
               Password <span className="text-red-500 ml-0.5">*</span>
             </label>
             <input 
@@ -54,7 +54,7 @@ function Login() {
           {/* Submit Button */}
           <button 
             type="submit" 
-            className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2"
+            className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2"
           >
             Sign in
           </button>
