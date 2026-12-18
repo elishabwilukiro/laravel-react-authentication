@@ -1,15 +1,22 @@
-//import React from 'react'
 
 import Sidebar from "./Sidebar"
+import { useAuth } from "../context/AuthContext";
 
-// import { Link } from "react-router"
+
+
 
 function Profile() {
+
+  const {user} = useAuth();
+
+  console.log(user.name);
+
+  const handleSubmit = async() => {}
+
   return (
     <>
       <div className="flex min-h-screen bg-[#f8f9fa] font-sans antialiased text-[#333333]">
   
-        {/* Sidebar */}
         <Sidebar />        
 
         {/* Main */}
@@ -32,11 +39,11 @@ function Profile() {
                 <div className="space-y-4">
                   <div>
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Full Name</p>
-                    <p className="text-sm text-gray-800 font-medium">John Doe</p>
+                    <p className="text-sm text-gray-800 font-medium"></p>
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Email</p>
-                    <p className="text-sm text-gray-800 font-medium">john@example.com</p>
+                    <p className="text-sm text-gray-800 font-medium"></p>
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Member Since</p>
@@ -59,15 +66,25 @@ function Profile() {
             <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
               <h3 className="text-lg font-bold text-gray-900 mb-6">Update Information</h3>
               
-              <form className="space-y-5 max-w-4xl" onsubmit="return false;">
+              <form className="space-y-5 max-w-4xl"onSubmit={handleSubmit} autoComplete="off">
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Full Name</label>
-                  <input type="text" value="John Doe" className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 focus:outline-none focus:border-[#5841d8] focus:ring-1 focus:ring-[#5841d8] transition-colors" />
+                  <input 
+                    id="name"
+                    type="text" 
+                    // value={"John Doe"} 
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 focus:outline-none focus:border-[#5841d8] focus:ring-1 focus:ring-[#5841d8] transition-colors" 
+                  />
                 </div>
                 
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Email</label>
-                  <input type="email" value="john@example.com" className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 focus:outline-none focus:border-[#5841d8] focus:ring-1 focus:ring-[#5841d8] transition-colors" />
+                  <input 
+                    id="email"
+                    type="email" 
+                    // value={"john@example.com"} 
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm text-gray-800 focus:outline-none focus:border-[#5841d8] focus:ring-1 focus:ring-[#5841d8] transition-colors" 
+                  />
                 </div>
 
                 <div className="pt-2">

@@ -9,4 +9,6 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-Route::post('/register', [AuthController::class, 'user_register']);
+Route::post('/login', [AuthController::class, 'userLogin']);
+Route::post('/register', [AuthController::class, 'userRegister']);
+Route::get('/profile', [AuthController::class, 'userProfile']);

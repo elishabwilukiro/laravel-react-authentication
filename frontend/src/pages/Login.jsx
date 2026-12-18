@@ -1,8 +1,54 @@
 //import React from 'react'
 
-import { Link } from "react-router"
+import { useState } from "react"
+import { Link, useNavigate } from "react-router"
+import api from "../api/api";
+import { showError, showSuccess } from "../utils/notify";
+import { SyncLoader } from "react-spinners";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { updateAuthContext } = useAuth();
+
+  const handleSubmit = async(e) => {
+    e.preventDefault();
+
+        setLoading(true);
+
+        try {
+          const response = await api.post(`/login`,{
+            email, 
+            password,
+          });
+
+          if(response.data.status == 200){
+            updateAuthContext(response.data.access_token, response.data.user);
+            showSuccess(response?.data?.message || 'Login Successful.')
+            setTimeout(() => {
+              navigate('/profile');
+            }, 2000);
+
+          }else{
+            showError('Something Went Wrong. Please Try Again');
+          }
+
+        } catch (error) {
+          const message = 
+            error?.response?.data?.message || 
+            error.message || 
+            'Login Failed. Please Try Again.';
+          showError(message)
+
+        }finally{
+          setLoading(false);
+        }
+  }
+
   return (
     <>
 
@@ -11,7 +57,7 @@ function Login() {
         <h1 className="text-[#5841d8] text-3xl font-bold tracking-tight mb-2">Welcome Back</h1>
         <p className="text-gray-500 text-sm mb-8">Sign in to your account</p>
 
-        <form className="text-left space-y-5">
+        <form onSubmit={handleSubmit} autoComplete="off" className="text-left space-y-5">
         
           {/* Email */}
           <div>
@@ -24,7 +70,8 @@ function Login() {
               id="email" 
               placeholder="you@example.com" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              required
+              value={email}
+              onChange={(e)=>setEmail(e.target.value)}
             />
           </div>
           {/* Password */}
@@ -37,7 +84,8 @@ function Login() {
               id="password" 
               placeholder="********" 
               className="w-full px-3 py-2.5 bg-white border border-gray-200 rounded-md placeholder-gray-400 text-gray-800 text-sm focus:outline-none focus:ring-1 focus:ring-[#5841d8] focus:border-[#5841d8] transition-colors"
-              required
+              value={password}
+              onChange={(e)=>setPassword(e.target.value)}
             />
           </div>
           <div className="flex items-center justify-between text-xs sm:text-sm pt-1">
@@ -52,12 +100,15 @@ function Login() {
             <a href="#" className="text-[#5841d8] font-medium hover:underline">Forgot password?</a>
           </div>
           {/* Submit Button */}
-          <button 
-            type="submit" 
-            className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2"
-          >
-            Sign in
-          </button>
+          {!loading ? 
+            <button type="submit" className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2">
+              Sign in
+            </button>
+            :
+            <button type="button" className="w-full bg-[#5841d8] text-white font-medium py-2.5 px-4 rounded-md hover:bg-[#4732b8] transition-colors text-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#5841d8] mt-2">
+              <SyncLoader color='white' loading={true} size={14} />
+            </button>          
+          }
           
         </form>
 

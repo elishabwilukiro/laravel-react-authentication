@@ -20,9 +20,6 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-      // if (loading) return;
-      // setError('');
-
       if(password !== confirmPassword){
         showError('Passwords do not match');
         return;
@@ -74,7 +71,7 @@ function Register() {
         <h1 className="text-[#5841d8] text-3xl font-bold tracking-tight mb-2">Create Account</h1>
         <p className="text-gray-500 text-md mb-8">Join Us Today</p>
 
-        <form onSubmit={handleSubmit} className="text-left space-y-5">
+        <form onSubmit={handleSubmit} autoComplete="off" className="text-left space-y-5">
 
           {/* Full Name */}
           <div>
