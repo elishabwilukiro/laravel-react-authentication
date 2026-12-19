@@ -11,4 +11,12 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/login', [AuthController::class, 'userLogin']);
 Route::post('/register', [AuthController::class, 'userRegister']);
-Route::get('/profile', [AuthController::class, 'userProfile']);
+
+// Protected routes
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'userLogout']);
+    // Route::get('/user', [AuthController::class, 'user']);
+    Route::get('/profile', [AuthController::class, 'userProfile']);
+
+});

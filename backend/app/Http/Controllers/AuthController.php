@@ -8,6 +8,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use PhpParser\Node\Stmt\TryCatch;
 
 class AuthController extends Controller
 {
@@ -57,6 +58,29 @@ class AuthController extends Controller
             'access_token' => $access_token,
             'user' => $user,
         ], 200);
+    }
+
+    public function userLogout(Request $request)
+    {
+        try {
+            $user = $request->user();
+            if($user && $user->currectAccessToken()){
+                $user->currecAccessToken()->delete();
+            }
+
+            return response()->json([
+                'status' => 200,
+                'message' => 'Logout successful.'
+            ], 200);
+
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'status' => 500,
+                'message' => 'Logout failed.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
 

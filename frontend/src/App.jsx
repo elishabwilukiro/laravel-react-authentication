@@ -2,9 +2,9 @@
 
 import { Routes, Route } from 'react-router'
 import './App.css'
-import Login from './pages/Login'
-import Register from './pages/Register'
-import Profile from './pages/Profile'
+import Login from './pages/auth/Login'
+import Register from './pages/auth/Register'
+import Profile from './pages/auth/Profile'
 import { AuthProvider } from './context/AuthContext'
 
 

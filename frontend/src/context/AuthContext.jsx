@@ -1,6 +1,4 @@
-
 import { createContext, useContext, useEffect, useState } from 'react';
-
 import api from '../api/api';
 
 const AuthContext = createContext();
@@ -9,9 +7,9 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-      checkAuth();
-    },[]);
+  useEffect(() => {
+    checkAuth();
+  }, []);
 
     const checkAuth = async() => {
       const token = localStorage.getItem('auth_token');
@@ -20,12 +18,18 @@ export const AuthProvider = ({ children }) => {
         try {          
           api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
           const response = await api.get('/user');
-          setUser(response.data);
+          const userData =
+                response.data?.user ??
+                response.data?.data ??
+                response.data;
+
+          setUser(userData);
+          // setUser(response.data.user || response.data);
 
         } catch (error) {
-          console.log(error);
+          console.error('Auth check failed:', error || error.response?.data || error.message);
           localStorage.removeItem('auth_token', token);
-          delete defaults.headers.common['Authorization'];
+          delete api.defaults.headers.common['Authorization'];
         }
       }
 
@@ -40,7 +44,7 @@ export const AuthProvider = ({ children }) => {
 
     const clearAuthState = () => {
       localStorage.removeItem('auth_token');
-      delete defaults.headers.common['Authorization'];
+      delete api.defaults.headers.common['Authorization'];
       setUser(null);
     }
 
@@ -52,4 +56,17 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+// export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => {
+
+    const context = useContext(AuthContext);
+
+    if (!context) {
+        throw new Error(
+            "useAuth must be used inside AuthProvider"
+        );
+    }
+
+    return context;
+
+};
